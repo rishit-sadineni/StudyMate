@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5ff">
+  <meta name="description" content="StudyMate — your studies, organized in one place.">
+  <title>StudyMate — Your studies, organized</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="cursor-grid" aria-hidden="true"></div>
+  <div class="intro-screen" id="intro-screen" aria-hidden="true">
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-content">
+      <span class="intro-mark">S</span>
+      <div class="intro-name">StudyMate<span>.</span></div>
+      <div class="intro-tagline">Your academics. One organized space.</div>
+      <div class="intro-progress"><i></i></div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">S</span><span>StudyMate<span class="brand-dot">.</span></span></a>
+      <div class="nav-caption">YOUR SPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-symbol">⌂</span>Overview</button>
+        <button class="nav-link" data-view="subjects"><span class="nav-symbol">▤</span>My Subjects</button>
+        <button class="nav-link" data-view="study-room"><span class="nav-symbol">◷</span>Study Room</button>
+        <button class="nav-link" data-view="assistant"><span class="nav-symbol">✳</span>AI Study Assistant</button>
+        <button class="nav-link" data-view="timetable"><span class="nav-symbol">▦</span>Timetable &amp; Exams</button>
+        <button class="nav-link" data-view="assignments"><span class="nav-symbol">☷</span>Assignments &amp; Tasks</button>
+        <button class="nav-link" data-view="coding"><span class="nav-symbol">⌘</span>Coding Profiles</button>
+        <button class="nav-link" data-view="profile"><span class="nav-symbol">♙</span>My Resume</button>
+        <button class="nav-link" data-view="performance"><span class="nav-symbol">↗</span>Academic Performance</button>
+        <button class="nav-link" data-view="whatsapp"><span class="nav-symbol">◉</span>WhatsApp Updates</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="memory-card"><span class="memory-orb">✦</span><div><b>StudyMate memory</b><small id="memory-status">Checking services…</small></div><span class="memory-pip" id="memory-pip"></span></div>
+        <button class="nav-link settings-link" data-view="settings"><span class="nav-symbol">⚙</span>Settings</button>
+        <div class="sidebar-foot">Your studies, organized in one place.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">S</span> StudyMate</div><div class="crumb" id="crumb">Your space <span>/</span> <b>Overview</b></div><div class="topbar-right"><div class="date-chip"><span>◷</span><span id="today-date"></span></div><button class="avatar-button" id="profile-shortcut" aria-label="Open profile">S</button></div></header>
+      <div class="page-wrap">
+        <section class="view active" id="view-overview">
+          <div class="hero-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL STUDY SPACE</div><h1 id="greeting">A clearer path to your goals.</h1><p class="lead">Your studies, organized in one place.</p></div><button class="button button-primary" data-go="assistant"><span>✳</span> Ask your study assistant</button></div>
+          <div class="overview-stats" id="overview-stats"></div>
+          <div class="overview-grid">
+            <article class="card span-two"><div class="card-heading"><div><span class="card-kicker">STAY ON TRACK</span><h2>Today’s study plan</h2></div><button class="button button-quiet" data-go="study-room">Open study room <span>↗</span></button></div><div id="today-plan" class="plan-content"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="card-kicker">COMING UP</span><h2>Exams &amp; deadlines</h2></div><button class="icon-action" data-go="timetable" aria-label="Open timetable">↗</button></div><div id="upcoming-list" class="stack-list"></div></article>
+            <article class="card span-two"><div class="card-heading"><div><span class="card-kicker">YOUR SUBJECTS</span><h2>Progress at a glance</h2></div><button class="button button-quiet" data-go="subjects">Manage subjects <span>↗</span></button></div><div id="subject-progress" class="subject-progress-list"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="card-kicker">AI STUDY ASSISTANT</span><h2>Recent conversations</h2></div><button class="icon-action" data-go="assistant" aria-label="Open assistant">↗</button></div><div id="recent-conversations" class="stack-list"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="card-kicker">ASSIGNMENTS</span><h2>Tasks to finish</h2></div><button class="icon-action" data-go="assignments" aria-label="Open assignments">↗</button></div><div id="pending-tasks" class="stack-list"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="card-kicker">CODING ACTIVITY</span><h2>Your profiles</h2></div><button class="icon-action" data-go="coding" aria-label="Open coding profiles">↗</button></div><div id="coding-summary" class="stack-list"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="card-kicker">ACADEMICS</span><h2>Performance summary</h2></div><button class="icon-action" data-go="performance" aria-label="Open academic performance">↗</button></div><div id="performance-summary" class="stack-list"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-subjects">
+          <div class="page-title-row"><div><div class="eyebrow">BUILD YOUR SYLLABUS</div><h1>My Subjects</h1><p class="lead">Add courses, organize chapters, and see what you’ve covered.</p></div></div>
+          <div class="card form-card"><form id="subject-form" class="inline-form"><label>Subject name<input name="name" placeholder="e.g. Data Structures" maxlength="100" required></label><button class="button button-primary">＋ Add subject</button></form></div>
+          <div id="subjects-list" class="subjects-grid"></div>
+        </section>
+
+        <section class="view" id="view-study-room">
+          <div class="page-title-row"><div><div class="eyebrow">FOCUS MODE</div><h1>Study Room</h1><p class="lead">Small, focused sessions add up. Set an intention and get started.</p></div><button class="button button-primary" data-go="assistant">✳ Ask StudyMate</button></div>
+          <div class="overview-stats" id="study-stats"></div>
+          <div class="study-layout"><div class="card"><div class="card-heading"><div><span class="card-kicker">YOUR SYLLABUS</span><h2>Topics to work through</h2></div></div><div id="study-topics"></div></div><div class="study-side"><div class="card"><div class="card-heading"><div><span class="card-kicker">INTENTION SETTING</span><h2>Study goals</h2></div></div><form id="goal-form" class="stack-form"><label>What would you like to do?<input name="title" placeholder="Review two networking topics" maxlength="180" required></label><div class="field-row"><label>Subject<select name="subject_id" id="goal-subject"><option value="">Any subject</option></select></label><label>Rhythm<select name="cadence"><option value="daily">Today</option><option value="weekly">This week</option></select></label></div><label>Target date<input name="target_date" type="date"></label><button class="button button-primary">Add study goal</button></form><div id="goals-list" class="goal-list"></div></div><div class="card"><div class="card-heading"><div><span class="card-kicker">LOG A FOCUS SESSION</span><h2>Time well spent</h2></div></div><form id="session-form" class="stack-form"><div class="field-row"><label>Minutes<input name="minutes" type="number" min="1" max="1440" placeholder="25" required></label><label>Subject<select name="subject_id" id="session-subject"><option value="">General study</option></select></label></div><label>Quick note <span class="optional">(optional)</span><input name="note" placeholder="Binary trees review"></label><button class="button button-secondary">＋ Log session</button></form></div></div></div>
+        </section>
+
+        <section class="view" id="view-assistant">
+          <div class="page-title-row"><div><div class="eyebrow">LEARN AT YOUR PACE</div><h1>AI Study Assistant</h1><p class="lead">Answers shaped by your subjects, study goals, and saved learning preferences.</p></div><span class="service-pill" id="assistant-status">Checking connections…</span></div>
+          <div class="assistant-layout"><div class="card chat-card"><div id="chat-log" class="chat-log"><div class="assistant-intro"><div class="assistant-avatar">S<span>✦</span></div><div><b>StudyMate</b><p>Hi! Tell me what you’re studying or where you’re stuck. I’ll use your saved learning context when it’s available.</p></div></div></div><form id="chat-form" class="chat-composer"><div class="chat-controls"><label>Subject<select id="chat-subject"><option value="">General question</option></select></label><label>Answer size<select id="answer-length"><option value="2">2 marks · concise</option><option value="5" selected>5 marks · balanced</option><option value="10">10 marks · detailed</option></select></label></div><div class="composer-row"><textarea id="message-input" rows="2" maxlength="8000" placeholder="Ask a question about your coursework…" required></textarea><button class="send-button" aria-label="Send question">↑</button></div><div class="composer-hint">Your question is recalled and retained in Hindsight before StudyMate answers.</div></form></div><aside class="card assistant-context"><span class="card-kicker">YOUR STUDY CONTEXT</span><h2>What helps you learn</h2><div id="assistant-context-content" class="context-content"></div><div class="memory-note"><span>✦</span><p>Learning feedback is saved to Hindsight and used to shape future explanations.</p></div></aside></div>
+        </section>
+
+        <section class="view" id="view-timetable">
+          <div class="page-title-row"><div><div class="eyebrow">PLAN AHEAD</div><h1>Timetable &amp; Exams</h1><p class="lead">Keep exam dates, deadlines, and important updates together.</p></div></div>
+          <div class="card form-card"><form id="event-form" class="event-form"><label>What’s happening?<input name="title" placeholder="Discrete math midterm" maxlength="180" required></label><label>Type<select name="event_type"><option value="exam">Exam</option><option value="assignment">Assignment deadline</option><option value="study">Study session</option><option value="announcement">Announcement</option><option value="other">Other</option></select></label><label>Subject<select name="subject_id" id="event-subject"><option value="">General</option></select></label><label>Date &amp; time<input type="datetime-local" name="starts_at" required></label><label>Notes <span class="optional">(optional)</span><input name="notes" placeholder="Room 204, chapters 1–4"></label><button class="button button-primary">＋ Add to timetable</button></form></div>
+          <div class="card calendar-card"><div class="calendar-toolbar"><div><span class="card-kicker">YOUR SCHEDULE</span><h2 id="calendar-heading">Upcoming events</h2></div><div class="calendar-controls"><button class="button button-quiet" id="calendar-prev" aria-label="Previous period">←</button><button class="button button-quiet" id="calendar-next" aria-label="Next period">→</button><select id="calendar-range" aria-label="Calendar range"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option><option value="all">All upcoming</option></select></div></div><div id="calendar-content"></div></div>
+        </section>
+
+        <section class="view" id="view-assignments">
+          <div class="page-title-row"><div><div class="eyebrow">MAKE SPACE TO FINISH</div><h1>Assignments &amp; Tasks</h1><p class="lead">Deadlines you add and teacher updates you confirm appear here.</p></div><button class="button button-primary" data-go="timetable">＋ Add a deadline</button></div>
+          <div class="card"><div class="card-heading"><div><span class="card-kicker">UPCOMING WORK</span><h2>Assignments</h2></div></div><div id="assignments-list" class="stack-list"></div></div>
+        </section>
+
+        <section class="view" id="view-coding">
+          <div class="page-title-row"><div><div class="eyebrow">YOUR BUILDER JOURNEY</div><h1>Coding Profiles</h1><p class="lead">Keep your developer profiles in one place. Ratings are manual until a supported live connection is configured.</p></div></div>
+          <div class="card form-card"><form id="coding-form" class="inline-form coding-form"><label>Platform<input name="platform" placeholder="LeetCode, GitHub…" required maxlength="60"></label><label>Profile URL<input name="url" type="url" placeholder="https://…" required maxlength="500"></label><label>Rating <span class="optional">(manual)</span><input name="rating" type="number" min="0" step="any" placeholder="Optional"></label><button class="button button-primary">＋ Add profile</button></form></div>
+          <div class="card"><div class="card-heading"><div><span class="card-kicker">SAVED LINKS</span><h2>Your coding profiles</h2></div></div><div id="coding-list" class="profile-links"></div></div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="page-title-row"><div><div class="eyebrow">A LITTLE ABOUT YOU</div><h1>My Resume &amp; Profile</h1><p class="lead">Your profile helps StudyMate keep your academic workspace relevant.</p></div></div>
+          <div class="profile-layout"><div class="card"><div class="card-heading"><div><span class="card-kicker">STUDENT PROFILE</span><h2>Your details</h2></div></div><form id="profile-form" class="stack-form profile-form"><div class="field-row"><label>Name<input name="name" maxlength="120" placeholder="Your name"></label><label>College<input name="college" maxlength="180" placeholder="College or university"></label></div><div class="field-row"><label>Branch<input name="branch" maxlength="120" placeholder="Computer Science"></label><label>Year<input name="year" maxlength="40" placeholder="2nd year"></label></div><div class="field-row"><label>Roll number<input name="roll_number" maxlength="80" placeholder="Optional"></label><label>CGPA<input name="cgpa" type="number" min="0" max="10" step="0.01" placeholder="0–10"></label></div><label>Skills <span class="optional">(comma separated)</span><input name="skills" placeholder="Python, UI design, public speaking"></label><label>Achievements <span class="optional">(comma separated)</span><textarea name="achievements" rows="3" placeholder="One achievement per line"></textarea></label><button class="button button-primary">Save profile</button><div class="form-note">Profile details are stored in the local StudyMate database. Hindsight memory sync status is shown after saving.</div></form></div><div class="card resume-card"><div class="card-heading"><div><span class="card-kicker">RESUME CONTEXT</span><h2>Upload a PDF</h2></div><span class="resume-icon">PDF</span></div><p class="body-copy">StudyMate extracts selectable text to make your experience and skills available to the AI study assistant. Resume PDFs are limited to 10 MB and 40 pages.</p><form id="resume-form" class="upload-box"><label for="resume-file" class="upload-label"><span class="upload-symbol">↑</span><b>Choose your resume PDF</b><small>PDF format only · max 10 MB</small></label><input id="resume-file" name="resume" type="file" accept="application/pdf,.pdf" required><button class="button button-secondary">Upload and extract</button></form><div id="resume-status" class="resume-status"></div></div></div>
+        </section>
+
+        <section class="view" id="view-performance">
+          <div class="page-title-row"><div><div class="eyebrow">REAL NUMBERS, YOUR PACE</div><h1>Academic Performance</h1><p class="lead">Record assessment scores to see subject-wise results. Nothing is filled in until you add it.</p></div></div>
+          <div id="performance-cards" class="performance-grid"></div>
+          <div class="card"><div class="card-heading"><div><span class="card-kicker">ASSESSMENTS</span><h2>Your marks</h2></div></div><div id="marks-table" class="table-wrap"></div></div>
+        </section>
+
+        <section class="view" id="view-whatsapp">
+          <div class="page-title-row"><div><div class="eyebrow">STUDENT-CONTROLLED IMPORT</div><h1>WhatsApp Updates</h1><p class="lead">Upload a WhatsApp group chat text export. StudyMate only reads the file you choose; it does not access or scrape WhatsApp.</p></div></div>
+          <div class="card import-card"><form id="whatsapp-form" class="upload-box"><label for="whatsapp-file" class="upload-label"><span class="upload-symbol">↑</span><b>Choose exported chat (.txt)</b><small>UTF-8 text · max 2 MB · media is not imported</small></label><input id="whatsapp-file" name="chat" type="file" accept=".txt,text/plain" required><button class="button button-primary">Review announcements</button></form><div class="import-disclaimer">Detected dates and categories are suggestions. Check each original message and confirm or edit its date before it becomes a timetable event.</div></div>
+          <div class="card"><div class="card-heading"><div><span class="card-kicker">REVIEW BEFORE ADDING</span><h2>Extracted announcements</h2></div><span class="unconfirmed-badge">Unconfirmed until you add them</span></div><div id="announcements-list" class="announcement-list"></div></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-title-row"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Settings</h1><p class="lead">StudyMate runs locally with SQLite and connects to the configured AI services.</p></div></div>
+          <div class="settings-grid"><article class="card"><span class="card-kicker">STORAGE</span><h2>Student data</h2><p class="body-copy">Your profile, subjects, goals, sessions, events, and imported announcement references are kept in the local SQLite database.</p><span class="service-pill" id="database-status">Checking database…</span></article><article class="card"><span class="card-kicker">AI CONNECTIONS</span><h2>StudyMate services</h2><div id="integration-settings" class="integration-list"></div><p class="form-note">API keys remain in the server-side .env file and are never sent to this page.</p></article></div>
+        </section>
+
+        <footer class="page-footer"><span>STUDYMATE <b>·</b> YOUR STUDIES, ORGANIZED IN ONE PLACE.</span><span>One thoughtful session at a time <b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
